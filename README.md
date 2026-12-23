@@ -22,6 +22,22 @@ python app.py
 
 Open `http://localhost:5000`, enter a display name, create a room, and share the room code. Other players join with the same code. For solo testing, the host can click **Fill with bots** in the lobby and then start the game.
 
+## Screenshots
+
+These real captures follow a complete local match from the lobby through the night, discussion, vote, and final result.
+
+<p align="center">
+  <img src="screenshots/01-lobby.png" alt="Lobby with player seats and host game settings" width="49%">
+  <img src="screenshots/02-night.png" alt="Night phase with the host resolving the Mafia action" width="49%">
+</p>
+<p align="center">
+  <img src="screenshots/03-dawn-discussion.png" alt="Day discussion phase and dawn report" width="49%">
+  <img src="screenshots/04-voting.png" alt="Day vote in progress with player choices" width="49%">
+</p>
+<p align="center">
+  <img src="screenshots/05-game-over.png" alt="Town victory and final role results table" width="70%">
+</p>
+
 ## Guides
 
 - [Player guide](docs/USER_GUIDE.md): setup, lobby controls, roles, phases, events, results, and troubleshooting.
