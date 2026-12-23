@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Mafia - Create or Join{% endblock %}
+{% block body %}
+<main class="entry-shell">
+  <section class="entry-hero">
+    <p class="eyebrow">browser multiplayer social deduction</p>
+    <h1>Mafia</h1>
+    <p class="lede">A dark, real-time game of lies, loyalty, hidden objectives, night actions, and very bad alibis.</p>
+  </section>
+  <section class="entry-panel">
+    <label>Display name <input id="name" maxlength="24" placeholder="Rahul"></label>
+    <div class="split">
+      <button id="createBtn" class="primary">Create Room</button>
+      <div class="join-line">
+        <input id="roomCode" maxlength="5" placeholder="CODE">
+        <button id="joinBtn">Join</button>
+      </div>
+    </div>
+    <p class="fine">Rooms are live in memory while the server runs. Completed matches are persisted to SQLite.</p>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/lobby.js') }}"></script>
+{% endblock %}

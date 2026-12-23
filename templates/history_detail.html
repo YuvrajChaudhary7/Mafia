@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Mafia Game {{ game.room_code }}{% endblock %}
+{% block body %}
+<main class="page-shell">
+  <header class="topbar">
+    <a href="/" class="brand">Mafia</a>
+    <div class="room-chip"><a href="/history">History</a> / {{ game.room_code }}</div>
+  </header>
+  <section class="panel">
+    <h1>Game {{ game.room_code }}</h1>
+    <p>
+      Ended {{ game.ended_at.strftime("%Y-%m-%d %H:%M UTC") if game.ended_at else "-" }} after
+      {{ (game.duration_seconds // 60) }}m {{ game.duration_seconds % 60 }}s with {{ game.player_count }} players.
+      Winning faction: <strong>{{ game.winning_faction or "-" }}</strong> ({{ game.winner or "nobody" }}).
+    </p>
+    <h2>Players</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Role</th><th>Faction</th><th>Outcome</th><th>Objective</th></tr></thead>
+      <tbody>
+      {% for p in game.players %}
+        <tr>
+          <td>{{ p.player_name }}</td>
+          <td>{{ p.role }}</td>
+          <td>{{ p.faction }}</td>
+          <td>{{ p.outcome }}</td>
+          <td>{{ "complete" if p.objective_complete else "incomplete" }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</main>
+{% endblock %}

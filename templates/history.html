@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Mafia Match History{% endblock %}
+{% block body %}
+<main class="page-shell">
+  <header class="topbar">
+    <a href="/" class="brand">Mafia</a>
+    <div class="room-chip">Match History</div>
+  </header>
+  <section class="panel">
+    <h1>Recent Matches</h1>
+    <table>
+      <thead><tr><th>Room</th><th>Ended</th><th>Duration</th><th>Players</th><th>Winning Faction</th><th>Winners</th></tr></thead>
+      <tbody>
+      {% for g in games %}
+        <tr>
+          <td><a href="/history/{{ g.id }}">{{ g.room_code }}</a></td>
+          <td>{{ g.ended_at.strftime("%Y-%m-%d %H:%M") if g.ended_at else "-" }}</td>
+          <td>{{ (g.duration_seconds // 60) }}m {{ g.duration_seconds % 60 }}s</td>
+          <td>{{ g.player_count }}</td>
+          <td>{{ g.winning_faction or "-" }}</td>
+          <td>{{ g.winner or "-" }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6">No completed games yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</main>
+{% endblock %}

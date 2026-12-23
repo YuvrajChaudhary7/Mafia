@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Mafia Profile {{ name }}{% endblock %}
+{% block body %}
+<main class="page-shell">
+  <header class="topbar"><a href="/" class="brand">Mafia</a><div class="room-chip">Profile</div></header>
+  {% if profile %}
+    <section class="panel">
+      <h1>{{ profile.display_name }}</h1>
+      <div class="chip-cloud">
+        <span class="chip">{{ profile.games_played }} games</span>
+        <span class="chip">{{ profile.games_won }} wins</span>
+        <span class="chip">{{ profile.games_lost }} losses</span>
+        <span class="chip">{{ profile.win_rate }}% win rate</span>
+        <span class="chip">Streak {{ profile.current_win_streak }}</span>
+        <span class="chip">Best streak {{ profile.longest_win_streak }}</span>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Role history</h2>
+      <table id="sortTable">
+        <thead><tr><th>Role</th><th>Faction</th><th>Games</th><th>Wins</th><th>Win %</th><th>Kills</th><th>Investigations</th><th>Protections</th><th>Conversions</th></tr></thead>
+        <tbody>
+        {% for s in stats %}
+          <tr>
+            <td>{{ s.role | replace('_', ' ') | title }}</td>
+            <td>{{ s.faction }}</td>
+            <td>{{ s.games }}</td>
+            <td>{{ s.wins }}</td>
+            <td>{{ (s.wins * 100.0 / s.games) | round(1) if s.games else 0 }}%</td>
+            <td>{{ s.kills }}</td>
+            <td>{{ s.successful_investigations }}</td>
+            <td>{{ s.successful_protections }}</td>
+            <td>{{ s.vampire_conversions }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="9">No role history yet.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    <section class="panel">
+      <h2>Achievements</h2>
+      <div class="ach-grid">
+        {% for a in achievements %}
+          <div class="ach {{ 'earned' if a.earned else 'locked' }}">
+            <strong>🏅 {{ a.name }}</strong>
+            <p>{{ a.description }}</p>
+            <span class="fine">{{ "Earned " ~ (a.awarded_at.strftime("%Y-%m-%d") if a.awarded_at else "") if a.earned else "Locked" }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% else %}
+    <section class="panel">
+      <h1>{{ name }}</h1>
+      <p>No persistent profile yet. Finish a match to create one.</p>
+    </section>
+  {% endif %}
+</main>
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}

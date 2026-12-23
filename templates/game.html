@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Mafia Game {{ code }}{% endblock %}
+{% block body %}
+<main class="game-shell" data-code="{{ code }}">
+  <header class="topbar">
+    <a href="/" class="brand">Mafia</a>
+    <div id="phaseChip" class="room-chip">Connecting</div>
+    <div class="top-actions">
+      <button id="togglePlayersBtn">Players</button>
+      <button id="togglePrivateBtn">Private</button>
+      <button id="soundBtn" title="Toggle sound">🔊</button>
+      <button id="debugBtn" hidden>🐞 Debug</button>
+      <button id="endGameBtn" class="danger">End</button>
+    </div>
+  </header>
+  <section class="game-grid">
+    <aside class="panel players-panel">
+      <div class="panel-title">
+        <h2>Players</h2>
+        <button class="panel-close" data-close-panel="players">Close</button>
+      </div>
+      <ul id="players" class="player-list"></ul>
+      <div id="suspicionPanel" class="suspicion-panel collapsed">
+        <button id="toggleSuspicionBtn" class="section-toggle">Show Suspicion</button>
+        <div id="suspicionBody" hidden>
+          <h3>Suspicion</h3>
+          <div id="suspicion"></div>
+        </div>
+      </div>
+    </aside>
+    <section class="stage" id="stage">
+      <div class="stars"></div>
+      <div class="moon"></div>
+      <p id="eventBanner" class="event-banner" hidden></p>
+      <div id="phaseStepper" class="phase-stepper" aria-label="Game progress"></div>
+      <p id="countdown" class="countdown" hidden></p>
+      <div id="scene" class="scene"></div>
+      <section class="chat-panel" id="chatPanel">
+        <div class="panel-title">
+          <h2>Chat</h2>
+          <div id="chatTabs" class="chat-tabs"></div>
+        </div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" maxlength="500" placeholder="Message..." autocomplete="off">
+          <button class="primary" type="submit">Send</button>
+        </form>
+        <div id="whisperBox" hidden>
+          <div class="chat-form">
+            <input id="whisperInput" maxlength="500" placeholder="Anonymous whisper to the living..." autocomplete="off">
+            <button id="whisperBtn" type="button">Whisper</button>
+          </div>
+          <p class="fine">One anonymous whisper per game while Ghost Whisper is active.</p>
+        </div>
+      </section>
+      <div class="host-tools">
+        <button id="resolveNightBtn">🌙 Resolve Night</button>
+        <button id="resolveVotesBtn">⚖️ Resolve Votes</button>
+      </div>
+    </section>
+    <aside class="panel private-panel is-hidden">
+      <div class="panel-title">
+        <h2>Private</h2>
+        <button class="panel-close" data-close-panel="private">Close</button>
+      </div>
+      <div class="private-sections">
+        <section class="private-section" data-section="role">
+          <button class="section-toggle" data-toggle-section="role">Role</button>
+          <div id="roleBody" class="section-body">
+            <div id="roleCard" class="role-card"></div>
+          </div>
+        </section>
+        <section class="private-section" data-section="journal">
+          <button class="section-toggle" data-toggle-section="journal">Journal</button>
+          <div id="journalBody" class="section-body" hidden>
+            <div id="journalTab" class="tab-body"></div>
+          </div>
+        </section>
+        <section id="feedSection" class="private-section" data-section="feed">
+          <button class="section-toggle" data-toggle-section="feed">Chronicle</button>
+          <div id="feedBody" class="section-body" hidden>
+            <div id="feed" class="feed-list"></div>
+          </div>
+        </section>
+        <section id="willSection" class="private-section" data-section="will">
+          <button class="section-toggle" data-toggle-section="will">Last Will</button>
+          <div id="willBody" class="section-body" hidden>
+            <textarea id="lastWill" maxlength="2000" placeholder="Your last will..."></textarea>
+            <button id="saveWill">Save Will</button>
+          </div>
+        </section>
+        <section class="private-section" data-section="notes">
+          <button class="section-toggle" data-toggle-section="notes">Notes</button>
+          <div id="notesBody" class="section-body" hidden>
+            <textarea id="privateNotes" maxlength="4000" placeholder="Private notes..."></textarea>
+            <button id="saveNotes">Save Notes</button>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </section>
+  <div id="debugOverlay" class="debug-overlay" hidden>
+    <div class="debug-box">
+      <div class="panel-title">
+        <h2>Debug State</h2>
+        <button id="debugClose">Close</button>
+      </div>
+      <pre id="debugPre"></pre>
+    </div>
+  </div>
+</main>
+<script>window.ROOM_CODE = "{{ code }}";</script>
+<script src="{{ url_for('static', filename='js/sound.js') }}"></script>
+<script src="{{ url_for('static', filename='js/game.js') }}"></script>
+{% endblock %}

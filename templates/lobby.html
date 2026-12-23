@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Mafia Room {{ code }}{% endblock %}
+{% block body %}
+<main class="lobby-shell" data-code="{{ code }}">
+  <header class="topbar">
+    <a href="/" class="brand">Mafia</a>
+    <div class="room-chip">Room <strong>{{ code }}</strong></div>
+  </header>
+  <section class="lobby-hero">
+    <div>
+      <p class="eyebrow">private room</p>
+      <h1>Room {{ code }}</h1>
+      <p class="lede">Gather the table, tune the rules, then start the night when everyone is ready.</p>
+    </div>
+    <div class="room-code-card">
+      <span>Invite Code</span>
+      <strong>{{ code }}</strong>
+      <button id="copyCodeBtn">Copy Code</button>
+    </div>
+  </section>
+  <section class="lobby-grid">
+    <article class="panel lobby-card roster-card">
+      <div class="panel-title">
+        <div>
+          <p class="eyebrow">seats</p>
+          <h2>Players</h2>
+        </div>
+        <div id="playerCount" class="count-pill">0/9</div>
+      </div>
+      <ul id="players" class="player-list"></ul>
+      <p id="readyHint" class="fine">Ready-check: when every player is ready, the next game starts on its own.</p>
+      <div class="lobby-actions">
+        <button id="startBtn" class="primary full-row">Start Game</button>
+        <button id="readyBtn" class="full-row">I'm Ready</button>
+        <button id="fillBotsBtn">Fill with bots</button>
+        <button id="leaveBtn">Leave</button>
+      </div>
+    </article>
+    <article class="panel lobby-card settings-panel">
+      <div class="panel-title">
+        <div>
+          <p class="eyebrow">host controls</p>
+          <h2>Game Setup</h2>
+        </div>
+        <span class="status-dot">Live sync</span>
+      </div>
+      <div id="settings" class="settings-grid"></div>
+    </article>
+  </section>
+</main>
+<script>window.ROOM_CODE = "{{ code }}";</script>
+<script src="{{ url_for('static', filename='js/lobby.js') }}"></script>
+{% endblock %}

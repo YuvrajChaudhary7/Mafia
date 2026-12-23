@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mafia{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+  <div class="mist"></div>
+  {% block body %}{% endblock %}
+  <nav class="site-nav">
+    <a href="/">Home</a> · <a href="/leaderboard">Leaderboard</a> · <a href="/history">Match History</a>
+  </nav>
+  <div id="toast" class="toast" hidden></div>
+</body>
+</html>
