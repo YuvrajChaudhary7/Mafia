@@ -1,3 +1,5 @@
+Play online: [mafia-table-game-yuvraj.onrender.com](https://mafia-table-game-yuvraj.onrender.com). The free service may take about a minute to wake after inactivity.
+
 # Mafia
 
 Mafia is a browser-based multiplayer social-deduction game built with Flask, Flask-SocketIO, SQLite, SQLAlchemy, Jinja templates, and plain HTML/CSS/JavaScript.
