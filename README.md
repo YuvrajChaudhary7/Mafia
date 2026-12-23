@@ -22,6 +22,14 @@ python app.py
 
 Open `http://localhost:5000`, enter a display name, create a room, and share the room code. Other players join with the same code. For solo testing, the host can click **Fill with bots** in the lobby and then start the game.
 
+## Online Play
+
+The [`render.yaml`](render.yaml) Blueprint configures a free Render web service with WebSocket support. GitHub Actions can trigger its deploy hook after updates to `main`.
+
+To enable automatic deployment, create the Render service from this Blueprint, copy its deploy hook URL, then add it in GitHub under **Settings → Secrets and variables → Actions** as `RENDER_DEPLOY_HOOK_URL`. Add the Actions variable `RENDER_DEPLOY_ENABLED` with the value `true`. Keep the hook URL in the secret; do not commit it. The service's public `onrender.com` URL is shown in the Render dashboard after its first successful deploy.
+
+The free service can sleep after 15 minutes without traffic, so its first visit after a quiet period may take about a minute to wake. This version keeps active rooms in server memory and uses SQLite on temporary storage; active matches and stored statistics reset when the service restarts or sleeps.
+
 ## Screenshots
 
 These real captures follow a complete local match from the lobby through the night, discussion, vote, and final result.

@@ -1,6 +1,7 @@
+import os
+
 from flask import Flask
 from flask_socketio import SocketIO
-import os
 
 from config import Config
 from models import db
