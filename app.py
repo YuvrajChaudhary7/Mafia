@@ -1,5 +1,6 @@
 from flask import Flask
 from flask_socketio import SocketIO
+import os
 
 from config import Config
 from models import db
@@ -10,11 +11,13 @@ from sockets.lobby import register_lobby_sockets
 from sockets.game import register_game_sockets
 
 
-try:
-    import eventlet  # noqa: F401
-    async_mode = "eventlet"
-except ImportError:
-    async_mode = "threading"
+async_mode = os.environ.get("SOCKETIO_ASYNC_MODE")
+if not async_mode:
+    try:
+        import eventlet  # noqa: F401
+        async_mode = "eventlet"
+    except ImportError:
+        async_mode = "threading"
 
 
 socketio = SocketIO(cors_allowed_origins="*", async_mode=async_mode)

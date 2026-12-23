@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: mafia-table-game-yuvraj
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --worker-class gthread --workers 1 --threads 100 --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      - key: SOCKETIO_ASYNC_MODE
+        value: threading
+      - key: SECRET_KEY
+        generateValue: true
