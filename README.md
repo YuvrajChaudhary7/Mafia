@@ -26,11 +26,16 @@ Open `http://localhost:5000`, enter a display name, create a room, and share the
 
 ## Online Play
 
-The [`render.yaml`](render.yaml) Blueprint configures a free Render web service with WebSocket support. GitHub Actions can trigger its deploy hook after updates to `main`.
+Play the live game at [mafia-table-game-yuvraj.onrender.com](https://mafia-table-game-yuvraj.onrender.com). The service runs on Render’s free plan.
 
-To enable automatic deployment, create the Render service from this Blueprint, copy its deploy hook URL, then add it in GitHub under **Settings → Secrets and variables → Actions** as `RENDER_DEPLOY_HOOK_URL`. Add the Actions variable `RENDER_DEPLOY_ENABLED` with the value `true`. Keep the hook URL in the secret; do not commit it. The service's public `onrender.com` URL is shown in the Render dashboard after its first successful deploy.
+GitHub Actions deployment is configured for this repository:
 
-The free service can sleep after 15 minutes without traffic, so its first visit after a quiet period may take about a minute to wake. This version keeps active rooms in server memory and uses SQLite on temporary storage; active matches and stored statistics reset when the service restarts or sleeps.
+1. The `RENDER_DEPLOY_HOOK_URL` secret is stored under **Settings → Secrets and variables → Actions**.
+2. The `RENDER_DEPLOY_ENABLED` variable is set to `true`.
+3. Push commits to `main`, or open **Actions → Deploy Mafia to Render → Run workflow** to deploy manually.
+4. Confirm the green check in Actions and **Live** status in the Render service’s Deploys page.
+
+Render free services sleep after 15 minutes without traffic and take about a minute to wake. Active rooms are kept in server memory, and SQLite data is on temporary storage; active matches and stored statistics reset when the service restarts or sleeps. Render generates and stores the app’s `SECRET_KEY` as an environment variable.
 
 ## Screenshots
 
